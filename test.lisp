@@ -5,7 +5,7 @@
 
 (in-package #:taglib.test)
 
-(define-test round-trip
+(define-test set-read-title
   :serial t
   (let* ((tfile (taglib:taglib-file-new "fixtures/empty.flac"))
          (tags (taglib:taglib-file-tag tfile)))
@@ -22,3 +22,9 @@
     (finish (taglib:taglib-file-save tfile))
     (finish (taglib:taglib-file-free tfile))))
 
+(define-test audio-properties
+  (let* ((tfile (taglib:taglib-file-new "fixtures/empty.flac"))
+         (ap (taglib:taglib-file-audioproperties tfile)))
+    (is = 44100 (taglib:taglib-audioproperties-samplerate ap))
+    (is = 1 (taglib:taglib-audioproperties-channels ap))
+    (finish (taglib:taglib-file-free tfile))))

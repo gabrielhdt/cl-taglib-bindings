@@ -15,7 +15,7 @@
    #:taglib-file-free
    #:taglib-file-is-valid
    #:taglib-file-tag
-   #:taglib-audio-properties
+   #:taglib-file-audioproperties
    #:taglib-file-save
    ;; Tag API
    #:taglib-tag-title

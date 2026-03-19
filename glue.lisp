@@ -91,7 +91,7 @@
 (defcfun "taglib_file_tag" (:pointer (:struct  taglib-tag))
   (file (:pointer (:struct taglib-file))))
 
-(defcfun "taglib_audio_properties" (:pointer (:struct taglib-audioproperties))
+(defcfun "taglib_file_audioproperties" (:pointer (:struct taglib-audioproperties))
   (file (:pointer (:struct taglib-file))))
 
 (defcfun "taglib_file_save" :boolean
