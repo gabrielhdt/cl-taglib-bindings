@@ -148,8 +148,7 @@
   (tag (:pointer (:struct taglib-tag)))
   (track :uint))
 
-(defcfun "taglib_tag_free_strings" :void
-  (dummy :void))
+(defcfun "taglib_tag_free_strings" :void)
 
 ;;; Audio properties API
 
