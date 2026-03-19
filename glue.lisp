@@ -1,7 +1,7 @@
 (in-package #:taglib)
 
 (define-foreign-library libtag
-  (:unix (:or "libtag_c.so.0" "libtag_c.so"))
+  (:unix (:or "libtag_c.so.2.1.1" "libtag_c.so.2" "libtag_c.so"))
   (t (:default "libtag_c")))
 
 (use-foreign-library libtag)
@@ -198,7 +198,10 @@ It must be freed by the client using taglib_property_free()."
   (file (:pointer (:struct taglib-file))))
 
 (defcfun "taglib_property_get" (:pointer (:pointer :char))
-  "Get value(s) of a property PROP."
+  "Get value(s) of a property PROP.
+
+Return NULL terminated array of C-strings (char*), only NULL if empty.
+It must be freed by the client using taglib_property_free()."
   (file (:pointer (:struct taglib-file)))
   (prop :string))
 
