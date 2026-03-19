@@ -1,7 +1,7 @@
 (asdf:defsystem "taglib-bindings"
   :name "taglib-bindings"
   :version "0.1.0"
-  :depends-on ("cffi")
+  :depends-on ("cffi" "trivial-features")
   :components ((:file "packages")
                (:file "glue" :depends-on ("packages")))
   :in-order-to ((test-op (test-op "taglib-bindings/test"))))

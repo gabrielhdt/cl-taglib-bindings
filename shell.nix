@@ -13,6 +13,7 @@ pkgs.mkShell {
     (pkgs.sbcl.withPackages (ps: [
       ps.cffi
       ps.parachute
+      ps.trivial-features
     ]))
   ];
   shellHook = ''

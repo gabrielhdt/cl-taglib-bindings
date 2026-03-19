@@ -102,6 +102,110 @@
 (defcfun "taglib_tag_title" :string
   (tag (:pointer (:struct taglib-tag))))
 
+(defcfun "taglib_tag_artist" :string
+  (tag (:pointer (:struct taglib-tag))))
+
+(defcfun "taglib_tag_album" :string
+  (tag (:pointer (:struct taglib-tag))))
+
+(defcfun "taglib_tag_comment" :string
+  (tag (:pointer (:struct taglib-tag))))
+
+(defcfun "taglib_tag_genre" :string
+  (tag (:pointer (:struct taglib-tag))))
+
+(defcfun "taglib_tag_year" :uint
+  (tag (:pointer (:struct taglib-tag))))
+
+(defcfun "taglib_tag_track" :uint
+  (tag (:pointer (:struct taglib-tag))))
+
 (defcfun "taglib_tag_set_title" :void
   (tag (:pointer (:struct taglib-tag)))
   (title :string))
+
+(defcfun "taglib_tag_set_artist" :void
+  (tag (:pointer (:struct taglib-tag)))
+  (artist :string))
+
+(defcfun "taglib_tag_set_album" :void
+  (tag (:pointer (:struct taglib-tag)))
+  (album :string))
+
+(defcfun "taglib_tag_set_comment" :void
+  (tag (:pointer (:struct taglib-tag)))
+  (comment :string))
+
+(defcfun "taglib_tag_set_genre" :void
+  (tag (:pointer (:struct taglib-tag)))
+  (genre :string))
+
+(defcfun "taglib_tag_set_year" :void
+  (tag (:pointer (:struct taglib-tag)))
+  (year :uint))
+
+(defcfun "taglib_tag_set_track" :void
+  (tag (:pointer (:struct taglib-tag)))
+  (track :uint))
+
+(defcfun "taglib_tag_free_strings" :void
+  (dummy :void))
+
+;;; Audio properties API
+
+(defcfun "taglib_audioproperties_length" :int
+  "Returns the length of the file in seconds."
+  (audioproperties (:pointer (:struct taglib-audioproperties))))
+
+(defcfun "taglib_audioproperties_bitrate" :int
+  "Returns the bitrate of the file in kb/s."
+  (audioproperties (:pointer (:struct taglib-audioproperties))))
+
+(defcfun "taglib_audioproperties_samplerate" :int
+  (audioproperties (:pointer (:struct taglib-audioproperties))))
+
+(defcfun "taglib_audioproperties_channels" :int
+  (audioproperties (:pointer (:struct taglib-audioproperties))))
+
+;;; Special convenience ID3v2 functions
+
+(defcenum taglib-id3v2-encoding
+  :latin1
+  :utf16
+  :utf16be
+  :utf8
+  :encoding)
+
+(defcfun "taglib_id3v2_set_default_text_encoding" :void
+  (encoding taglib-id3v2-encoding))
+
+;;; Properties API
+
+(defcfun "taglib_property_set" :void
+  (file (:pointer (:struct taglib-file)))
+  (prop :string)
+  (value :string))
+
+(defcfun "taglib_property_set_append" :void
+  (file (:pointer (:struct taglib-file)))
+  (prop :string)
+  (value :string))
+
+(defcfun "taglib_property_keys" (:pointer (:pointer :char))
+  "Get the keys of the property map
+
+Return NULL terminated array of C-strings (char *), only NULL if empty.
+It must be freed by the client using taglib_property_free()."
+  (file (:pointer (:struct taglib-file))))
+
+(defcfun "taglib_property_get" (:pointer (:pointer :char))
+  "Get value(s) of a property PROP."
+  (file (:pointer (:struct taglib-file)))
+  (prop :string))
+
+(defcfun "taglib_property_free" :void
+  (props (:pointer (:pointer :char))))
+
+;;; Complex Properties API
+
+;; TODO
