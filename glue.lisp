@@ -26,12 +26,16 @@
 (defcfun "taglib_free" :void
   (pointer (:pointer :void)))
 
+;;; Stream API
+
 (defcfun "taglib_memory_iostream_new" (:pointer (:struct taglib-iostream))
   (data (:pointer :char))
   (size :uint))
 
 (defcfun "taglib_iostream_free" :void
   (stream (:pointer (:struct taglib-iostream))))
+
+;;; File API
 
 (defcenum taglib-file-type
   :mpeg
@@ -57,10 +61,21 @@
   :shorten
   :matroska)
 
+#-windows
 (defcfun "taglib_file_new" (:pointer (:struct taglib-file))
   (filename :string))
 
+#+windows
+(defcfun "taglib_file_new_wchar" (:pointer (:struct taglib-file))
+  (filename :string))
+
+#-windows
 (defcfun "taglib_file_new_type" (:pointer (:struct taglib-file))
+  (filename :string)
+  (type taglib-file-type))
+
+#+windows
+(defcfun "taglib_file_new_type_wchar" (:pointer (:struct taglib-file))
   (filename :string)
   (type taglib-file-type))
 
