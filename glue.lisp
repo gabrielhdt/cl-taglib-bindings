@@ -58,10 +58,10 @@
   :matroska)
 
 (defcfun "taglib_file_new" (:pointer (:struct taglib-file))
-  (filename (:pointer :char)))
+  (filename :string))
 
 (defcfun "taglib_file_new_type" (:pointer (:struct taglib-file))
-  (filename (:pointer :char))
+  (filename :string)
   (type taglib-file-type))
 
 (defcfun "taglib_file_new_iostream" (:pointer (:struct taglib-file))
@@ -84,9 +84,9 @@
 
 ;;; Tag API
 
-(defcfun "taglib_tag_title" (:pointer :char)
+(defcfun "taglib_tag_title" :string
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_set_title" :void
   (tag (:pointer (:struct taglib-tag)))
-  (title (:pointer :char)))
+  (title :string))

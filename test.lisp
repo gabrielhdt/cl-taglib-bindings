@@ -6,16 +6,13 @@
 (in-package #:taglib.test)
 
 (define-test round-trip
-  (let* ((tfile (with-foreign-string (fname "fixtures/empty.flac")
-                  (taglib::taglib-file-new fname)))
+  (let* ((tfile (taglib::taglib-file-new "fixtures/empty.flac"))
          (tags (taglib::taglib-file-tag tfile)))
     (true (taglib::taglib-file-is-valid tfile))
-    (is equal "" (foreign-string-to-lisp (taglib::taglib-tag-title tags)))
-    (finish (with-foreign-string (title "Some Title")
-              (taglib::taglib-tag-set-title tags title)))
-    (is equal "Some Title" (foreign-string-to-lisp (taglib::taglib-tag-title tags)))
+    (is equal "" (taglib::taglib-tag-title tags))
+    (finish (taglib::taglib-tag-set-title tags "Some Title"))
+    (is equal "Some Title" (taglib::taglib-tag-title tags))
     ;; Here try to save, close and re open file
-    (finish (with-foreign-string (empty "")
-              (taglib::taglib-tag-set-title tags empty)))
+    (finish (taglib::taglib-tag-set-title tags ""))
     (finish (taglib::taglib-file-free tfile))))
 
