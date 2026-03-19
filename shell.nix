@@ -3,12 +3,12 @@
 }:
 let
   libpath = pkgs.lib.makeLibraryPath [
-    pkgs.taglib_1
+    pkgs.kdePackages.taglib
   ];
 in
 pkgs.mkShell {
   packages = [
-    pkgs.taglib_1
+    pkgs.kdePackages.taglib
     pkgs.rlwrap
     (pkgs.sbcl.withPackages (ps: [
       ps.cffi
