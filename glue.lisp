@@ -208,6 +208,25 @@ It must be freed by the client using taglib_property_free()."
 (defcfun "taglib_property_free" :void
   (props (:pointer (:pointer :char))))
 
+(defun list-of-null-terminated-c-array* (ptr &optional (i 0))
+  (let ((v (mem-aref ptr :pointer i)))
+    (unless (null-pointer-p v)
+      (cons (foreign-string-to-lisp v)
+            (list-of-null-terminated-c-array* ptr (1+ i))))))
+
+(defun list-of-null-terminated-c-array (ptr)
+  "When PTR points to a C array of strings terminated by the NULL pointer,
+convert it to a list of strings."
+  (unless (null-pointer-p ptr)
+    (list-of-null-terminated-c-array* ptr)))
+
+(defun property-keys (file)
+  "Get the keys of the file as a list of strings."
+  (let* ((keys (taglib-property-keys file))
+         (res (list-of-null-terminated-c-array keys)))
+    (taglib-property-free keys)
+    res))
+
 ;;; Complex Properties API
 
 ;; TODO

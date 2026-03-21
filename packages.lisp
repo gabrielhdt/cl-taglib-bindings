@@ -44,4 +44,5 @@
    #:taglib-property-set-append
    #:taglib-property-keys
    #:taglib-property-get
-   #:taglib-property-free))
+   #:taglib-property-free
+   #:property-keys))
