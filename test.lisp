@@ -29,22 +29,12 @@
     (is = 1 (taglib:taglib-audioproperties-channels ap))
     (finish (taglib:taglib-file-free tfile))))
 
-(defun listofptr* (ptr &optional (i 0))
-  (let ((v (mem-aref ptr :pointer i)))
-    (unless (null-pointer-p v)
-      (cons (foreign-string-to-lisp v) (listofptr* ptr (1+ i))))))
-
-(defun listofptr (ptr)
-  (unless (cffi:null-pointer-p ptr)
-    (listofptr* ptr)))
-
 (define-test properties
   (trace listofptr)
   (let* ((tfile (taglib:taglib-file-new "fixtures/empty.flac"))
-         (keys (taglib:taglib-property-keys tfile))
-         (lkeys (listofptr keys)))
-    (false lkeys)
-    (finish (taglib:taglib-property-set tfile "originalyear" "1997"))
+         (keys (taglib:property-keys tfile)))
+    (false keys)
+    (finish (taglib:property-set tfile "originalyear" "1997"))
     (true (taglib:taglib-file-save tfile))
     (finish (taglib:taglib-file-free tfile)))
   (let* ((tfile (taglib:taglib-file-new "fixtures/empty.flac"))
@@ -52,6 +42,6 @@
     (is = 1 (length keys))
     (is equal (list "1997")
         (taglib:property-get tfile "originalyear"))
-    (finish (taglib:taglib-property-set tfile "originalyear" (null-pointer)))
+    (finish (taglib:property-set tfile "originalyear" nil))
     (finish (taglib:taglib-file-save tfile))
     (finish (taglib:taglib-file-free tfile))))

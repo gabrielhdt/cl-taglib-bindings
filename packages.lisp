@@ -40,7 +40,8 @@
    #:taglib-audioproperties-channels
    ;; Special convenience for ID3v2 functions
    #:taglib-id3v2-set-default-text-encoding
-   #:taglib-property-set
-   #:taglib-property-set-append
+   ;; Properties API
    #:property-keys
-   #:property-get))
+   #:property-get
+   #:property-set
+   #:property-set-append))

@@ -208,6 +208,8 @@ It must be freed by the client using taglib_property_free()."
 (defcfun "taglib_property_free" :void
   (props (:pointer (:pointer :char))))
 
+;; Lispy interface for properties
+
 (defun list-of-null-terminated-c-array* (ptr &optional (i 0))
   (let ((v (mem-aref ptr :pointer i)))
     (unless (null-pointer-p v)
@@ -233,6 +235,12 @@ convert it to a list of strings."
          (res (list-of-null-terminated-c-array p)))
     (taglib-property-free p)
     res))
+
+(defun property-set (file prop val)
+  (taglib-property-set file prop (or val (null-pointer))))
+
+(defun property-set-append (file prop val)
+  (taglib-property-set-append file prop (or val (null-pointer))))
 
 ;;; Complex Properties API
 
