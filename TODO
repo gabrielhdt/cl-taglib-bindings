@@ -3,5 +3,5 @@
 (A) Document functions
 (B) Don't expose taglib_set_string_management_enabled and taglib_free and explain why
 (C) Add tests for an OGG and MP3 file
-(C) Write README
+x (C) Write README
 (D) Complex properties API
