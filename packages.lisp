@@ -4,10 +4,6 @@
   (:use #:cl #:cffi)
   (:export
    #-windows
-   #:taglib-file-new
-   #+windows
-   #:taglib-file-new-wchar
-   #-windows
    #:taglib-file-new-type
    #+windows
    #:taglib-file-new-type-wchar
@@ -17,6 +13,8 @@
    #:taglib-file-tag
    #:taglib-file-audioproperties
    #:taglib-file-save
+   #:call-with-file
+   #:with-file
    ;; Tag API
    #:taglib-tag-title
    #:taglib-tag-artist

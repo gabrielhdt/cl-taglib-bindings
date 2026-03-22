@@ -97,6 +97,21 @@
 (defcfun "taglib_file_save" :boolean
   (file (:pointer (:struct taglib-file))))
 
+(defun call-with-file (f filename)
+  (let ((file
+          (progn
+            #-windows
+            (taglib-file-new filename)
+            #+windows
+            (taglib-file-new-wchar filename))))
+    (prog1 (funcall f file)
+      (taglib-file-free file))))
+
+(defmacro with-file ((filename var) &body body)
+  `(call-with-file (lambda (,var)
+                     ,@body)
+                   ,filename))
+
 ;;; Tag API
 
 (defcfun "taglib_tag_title" :string
@@ -232,6 +247,7 @@ convert it to a list of strings."
 (defun property-get (file prop)
   (typep prop 'string)
   (let* ((p (taglib-property-get file prop))
+         ;; TODO use prog1
          (res (list-of-null-terminated-c-array p)))
     (taglib-property-free p)
     res))
