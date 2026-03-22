@@ -51,7 +51,7 @@
          (keys (taglib:property-keys tfile)))
     (is = 1 (length keys))
     (is equal (list "1997")
-        (listofptr (taglib:taglib-property-get tfile "originalyear")))
+        (taglib:property-get tfile "originalyear"))
     (finish (taglib:taglib-property-set tfile "originalyear" (null-pointer)))
     (finish (taglib:taglib-file-save tfile))
     (finish (taglib:taglib-file-free tfile))))

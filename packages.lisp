@@ -42,7 +42,5 @@
    #:taglib-id3v2-set-default-text-encoding
    #:taglib-property-set
    #:taglib-property-set-append
-   #:taglib-property-keys
-   #:taglib-property-get
-   #:taglib-property-free
-   #:property-keys))
+   #:property-keys
+   #:property-get))

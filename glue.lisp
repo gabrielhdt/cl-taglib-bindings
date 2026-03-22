@@ -227,6 +227,13 @@ convert it to a list of strings."
     (taglib-property-free keys)
     res))
 
+(defun property-get (file prop)
+  (typep prop 'string)
+  (let* ((p (taglib-property-get file prop))
+         (res (list-of-null-terminated-c-array p)))
+    (taglib-property-free p)
+    res))
+
 ;;; Complex Properties API
 
 ;; TODO
