@@ -1,0 +1,5 @@
+(A) Macro to open file and free it automatically
+(A) Lisp conditions for taglib_file_new
+(B) Don't expose taglib_set_string_management_enabled and taglib_free and explain why
+(C) Add tests for an OGG and MP3 file
+(D) Complex properties API
