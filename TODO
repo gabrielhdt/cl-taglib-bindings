@@ -1,4 +1,5 @@
-(A) Macro to open file and free it automatically
+x (A) Macro to open file and free it automatically
+(A) Macro to open stream, extract file, free the file and free the stream
 (A) Lisp conditions for taglib_file_new
 (A) Document functions
 (B) Don't expose taglib_set_string_management_enabled and taglib_free and explain why
