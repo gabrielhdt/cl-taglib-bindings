@@ -35,6 +35,19 @@
 (defcfun "taglib_iostream_free" :void
   (stream (:pointer (:struct taglib-iostream))))
 
+(defun call-with-iostream (f data)
+  (stringp data)
+  (let* ((size (length data))
+         (str (foreign-string-alloc data))
+         (iostream (taglib-memory-iostream-new str size)))
+    (prog1 (funcall f iostream)
+      (taglib-iostream-free iostream))))
+
+(defmacro with-iostream ((data var) &body body)
+  `(call-with-iostream (lambda (,var)
+                         ,@body)
+                       ,data))
+
 ;;; File API
 
 (defcenum taglib-file-type

@@ -3,8 +3,8 @@
 (defpackage #:taglib
   (:use #:cl #:cffi)
   (:export
-   #:taglib-file-new-iostream
-   #:taglib-file-free
+   #:call-with-iostream
+   #:with-iostream
    #:taglib-file-is-valid
    #:taglib-file-tag
    #:taglib-file-audioproperties
