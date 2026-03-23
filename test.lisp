@@ -14,7 +14,8 @@
       (finish (taglib:taglib-tag-set-title tags "Some Title"))
       (is equal "Some Title" (taglib:taglib-tag-title tags))
       (true (taglib:taglib-file-save tfile))))
-  (taglib:with-file ("fixtures/empty.flac" tfile)
+  ;; Try to open with type
+  (taglib:with-file ("fixtures/empty.flac" tfile :flac)
     (let ((tags (taglib:taglib-file-tag tfile)))
       (is equal "Some Title" (taglib:taglib-tag-title tags))
       (finish (taglib:taglib-tag-set-title tags ""))

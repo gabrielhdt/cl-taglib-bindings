@@ -97,20 +97,25 @@
 (defcfun "taglib_file_save" :boolean
   (file (:pointer (:struct taglib-file))))
 
-(defun call-with-file (f filename)
+(defun call-with-file (f filename &optional type)
   (let ((file
           (progn
             #-windows
-            (taglib-file-new filename)
+            (if type
+                (taglib-file-new-type filename type)
+                (taglib-file-new filename))
             #+windows
-            (taglib-file-new-wchar filename))))
+            (if type
+                (taglib-file-new-type-wchar filename type)
+                (taglib-file-new-wchar filename)))))
     (prog1 (funcall f file)
       (taglib-file-free file))))
 
-(defmacro with-file ((filename var) &body body)
+(defmacro with-file ((filename var &optional type) &body body)
   `(call-with-file (lambda (,var)
                      ,@body)
-                   ,filename))
+                   ,filename
+                   ,type))
 
 ;;; Tag API
 

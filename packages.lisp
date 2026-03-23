@@ -3,10 +3,6 @@
 (defpackage #:taglib
   (:use #:cl #:cffi)
   (:export
-   #-windows
-   #:taglib-file-new-type
-   #+windows
-   #:taglib-file-new-type-wchar
    #:taglib-file-new-iostream
    #:taglib-file-free
    #:taglib-file-is-valid
