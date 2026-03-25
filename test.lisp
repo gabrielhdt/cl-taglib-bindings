@@ -43,3 +43,13 @@
       (false (taglib:property-get tfile "originalyear"))
       (finish (taglib:property-set tfile "originalyear" nil))
       (finish (taglib:taglib-file-save tfile)))))
+
+(define-test ogg-vorbis-from-memory
+  (let (data size)
+    (with-open-file (s "fixtures/NHU05095050.oga" :element-type '(signed-byte 8))
+      (setf size (file-length s))
+      (setf data (make-array size :element-type '(signed-byte 8)))
+      (read-sequence data s))
+    (taglib:with-iostream (data iostream)
+      (taglib::with-file-iostream (iostream tf)
+        (true (taglib:taglib-file-is-valid tf))))))

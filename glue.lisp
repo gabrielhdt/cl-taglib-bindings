@@ -36,12 +36,20 @@
   (stream (:pointer (:struct taglib-iostream))))
 
 (defun call-with-iostream (f data)
-  (stringp data)
-  (let* ((size (length data))
-         (str (foreign-string-alloc data))
-         (iostream (taglib-memory-iostream-new str size)))
-    (prog1 (funcall f iostream)
-      (taglib-iostream-free iostream))))
+  (cond
+    ((stringp data)
+     (let* ((str (foreign-string-alloc data :null-terminated-p nil))
+            (iostream (taglib-memory-iostream-new str (length data))))
+       (prog1 (funcall f iostream)
+         (taglib-iostream-free iostream))))
+    ((vectorp data)
+     (with-foreign-pointer (ptr (length data))
+       (loop for b across data
+             for c from 0
+             do (setf (mem-aref ptr :char c) b))
+       (let ((iostream (taglib-memory-iostream-new ptr (length data))))
+         (prog1 (funcall f iostream)
+           (taglib-iostream-free iostream)))))))
 
 (defmacro with-iostream ((data var) &body body)
   `(call-with-iostream (lambda (,var)
@@ -129,6 +137,16 @@
                      ,@body)
                    ,filename
                    ,type))
+
+(defun call-with-file-iostream (f iostream)
+  (let ((file (taglib-file-new-iostream iostream)))
+    (prog1 (funcall f file)
+      (taglib-file-free file))))
+
+(defmacro with-file-iostream ((iostream var) &body body)
+  `(call-with-file-iostream (lambda (,var)
+                              ,@body)
+                            ,iostream))
 
 ;;; Tag API
 

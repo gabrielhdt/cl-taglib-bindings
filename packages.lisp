@@ -11,6 +11,8 @@
    #:taglib-file-save
    #:call-with-file
    #:with-file
+   #:call-with-file-iostream
+   #:with-file-iostream
    ;; Tag API
    #:taglib-tag-title
    #:taglib-tag-artist
