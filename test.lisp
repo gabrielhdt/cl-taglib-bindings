@@ -52,4 +52,6 @@
       (read-sequence data s))
     (taglib:with-iostream (data iostream)
       (taglib::with-file-iostream (iostream tf)
-        (true (taglib:taglib-file-is-valid tf))))))
+        (true (taglib:taglib-file-is-valid tf))
+        (let ((keys (taglib:property-keys tf)))
+          (is = 8 (length keys)))))))

@@ -36,20 +36,10 @@
   (stream (:pointer (:struct taglib-iostream))))
 
 (defun call-with-iostream (f data)
-  (cond
-    ((stringp data)
-     (let* ((str (foreign-string-alloc data :null-terminated-p nil))
-            (iostream (taglib-memory-iostream-new str (length data))))
-       (prog1 (funcall f iostream)
-         (taglib-iostream-free iostream))))
-    ((vectorp data)
-     (with-foreign-pointer (ptr (length data))
-       (loop for b across data
-             for c from 0
-             do (setf (mem-aref ptr :char c) b))
-       (let ((iostream (taglib-memory-iostream-new ptr (length data))))
-         (prog1 (funcall f iostream)
-           (taglib-iostream-free iostream)))))))
+  (with-pointer-to-vector-data (ptr data)
+    (let ((iostream (taglib-memory-iostream-new ptr (length data))))
+      (prog1 (funcall f iostream)
+        (taglib-iostream-free iostream)))))
 
 (defmacro with-iostream ((data var) &body body)
   `(call-with-iostream (lambda (,var)
