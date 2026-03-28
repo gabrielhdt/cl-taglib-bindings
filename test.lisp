@@ -55,3 +55,11 @@
         (true (taglib:taglib-file-is-valid tf))
         (let ((keys (taglib:property-keys tf)))
           (is = 8 (length keys)))))))
+
+;; This behaviour is unexpected, the API specifies that
+;; taglib_file_new should return NULL if the file can't
+;; be opened, but here it returns a valid pointer
+(define-test non-existing-file
+  (taglib:with-file ("some/nonexisting/file" tfile)
+    (false (taglib:taglib-file-is-valid tfile))
+    (false (taglib:property-keys tfile))))

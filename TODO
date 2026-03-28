@@ -1,8 +1,10 @@
 x (A) Macro to open file and free it automatically
-(A) Test stream opening
-(A) Lisp conditions for taglib_file_new
+x (A) Test stream opening
+(A) Document unexpected behaviour from taglib_file_new regarding files that can't be opened
+(B) Add test for existing but non readable file (either non audio or no permission to read)  
 (A) Document functions
 (B) Don't expose taglib_set_string_management_enabled and taglib_free and explain why
-(C) Add tests for an OGG and MP3 file
+x (C) Add tests for an OGG file
+(C) Add tests for an MP3 file
 x (C) Write README
 (D) Complex properties API
