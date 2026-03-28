@@ -36,12 +36,35 @@
   (stream (:pointer (:struct taglib-iostream))))
 
 (defun call-with-iostream (f data)
+  "Call a function on some data.
+
+Arguments and Values:
+
+F --- a function designator
+DATA --- a vector of (signed-byte 8)
+
+Description:
+
+The function F is called on the iostream generated from the vector.
+The vector is freed after the function is evaluated."
   (with-pointer-to-vector-data (ptr data)
     (let ((iostream (taglib-memory-iostream-new ptr (length data))))
       (prog1 (funcall f iostream)
         (taglib-iostream-free iostream)))))
 
 (defmacro with-iostream ((data var) &body body)
+  "Execute code with an iostream in context.
+
+This is a macro wrapper for CALL-WITH-IOSTREAM.
+
+Examples:
+
+(with-iostream (d v)
+  (taglib-file-is-valid v))
+=
+(call-with-iostream (lambda (v)
+                      (taglib-file-is-valid v))
+                    d)"
   `(call-with-iostream (lambda (,var)
                          ,@body)
                        ,data))
@@ -95,15 +118,22 @@
   (file (:pointer (:struct taglib-file))))
 
 (defcfun "taglib_file_is_valid" :boolean
+  "True if the file is open and readable and valid information for the
+Tag and / or AudioProperties was found."
   (file (:pointer (:struct taglib-file))))
 
-(defcfun "taglib_file_tag" (:pointer (:struct  taglib-tag))
+(defcfun "taglib_file_tag" (:pointer (:struct taglib-tag))
+  "Returns a pointer to the tag associated with this file. This will
+   be freed automatically when the file is freed."
   (file (:pointer (:struct taglib-file))))
 
 (defcfun "taglib_file_audioproperties" (:pointer (:struct taglib-audioproperties))
+  "Returns a pointer to the audio properties associated with this
+file. This will be freed automatically when the file is freed."
   (file (:pointer (:struct taglib-file))))
 
 (defcfun "taglib_file_save" :boolean
+  "Saves a file to disk."
   (file (:pointer (:struct taglib-file))))
 
 ;; TODO determine what to do with Windows wchar
