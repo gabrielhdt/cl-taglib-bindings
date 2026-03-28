@@ -72,7 +72,6 @@
   :shorten
   :matroska)
 
-#-windows
 (defcfun "taglib_file_new" (:pointer (:struct taglib-file))
   (filename :string))
 
@@ -80,7 +79,6 @@
 (defcfun "taglib_file_new_wchar" (:pointer (:struct taglib-file))
   (filename :string))
 
-#-windows
 (defcfun "taglib_file_new_type" (:pointer (:struct taglib-file))
   (filename :string)
   (type taglib-file-type))
