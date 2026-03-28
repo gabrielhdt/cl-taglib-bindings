@@ -106,17 +106,13 @@
 (defcfun "taglib_file_save" :boolean
   (file (:pointer (:struct taglib-file))))
 
+;; TODO determine what to do with Windows wchar
+
 (defun call-with-file (f filename &optional type)
   (let ((file
-          (progn
-            #-windows
-            (if type
-                (taglib-file-new-type filename type)
-                (taglib-file-new filename))
-            #+windows
-            (if type
-                (taglib-file-new-type-wchar filename type)
-                (taglib-file-new-wchar filename)))))
+          (if type
+              (taglib-file-new-type filename type)
+              (taglib-file-new filename))))
     (prog1 (funcall f file)
       (taglib-file-free file))))
 
