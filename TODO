@@ -7,4 +7,5 @@ x (A) Test stream opening
 x (C) Add tests for an OGG file
 (C) Add tests for an MP3 file
 x (C) Write README
+(D) Handle the wchar case for windows, should the library wchar.t be imported by CFFI
 (D) Complex properties API

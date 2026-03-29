@@ -136,9 +136,21 @@ file. This will be freed automatically when the file is freed."
   "Saves a file to disk."
   (file (:pointer (:struct taglib-file))))
 
-;; TODO determine what to do with Windows wchar
-
 (defun call-with-file (f filename &optional type)
+  "Run a function on some file
+
+Arguments and Values:
+
+F --- a function designator
+FILENAME --- a string designator
+TYPE --- a keyword symbol
+
+Description:
+
+Call the function F on the taglib-file obtained from FILENAME.
+The optional argument TYPE indicates the type of the audio file.
+If it isn't given, Taglib will try to guess the type."
+  
   (let ((file
           (if type
               (taglib-file-new-type filename type)
@@ -147,17 +159,37 @@ file. This will be freed automatically when the file is freed."
       (taglib-file-free file))))
 
 (defmacro with-file ((filename var &optional type) &body body)
+  "Like CALL-WITH-FILE but in macro form.
+
+(with-file (f v)
+  (taglib-is-valid-file v))
+&equiv;
+(call-with-file (lambda (v)
+                  (taglib-is-valid-file v))
+                f)."
   `(call-with-file (lambda (,var)
                      ,@body)
                    ,filename
                    ,type))
 
 (defun call-with-file-iostream (f iostream)
+  "Run a function on some in-memory data.
+
+Arguments and Values:
+
+F --- a function designator
+IOSTREAM --- an iostream
+
+Description:
+
+Call the function F on the taglib-file obtained through the IOSTREAM.
+The file is automatically freed."
   (let ((file (taglib-file-new-iostream iostream)))
     (prog1 (funcall f file)
       (taglib-file-free file))))
 
 (defmacro with-file-iostream ((iostream var) &body body)
+  "Like CALL-WITH-FILE-IOSTREAM but in macro form."
   `(call-with-file-iostream (lambda (,var)
                               ,@body)
                             ,iostream))
@@ -165,55 +197,118 @@ file. This will be freed automatically when the file is freed."
 ;;; Tag API
 
 (defcfun "taglib_tag_title" :string
+  "Returns a string with this tag's title.
+
+Notes:
+
+By default this string should be UTF8 encoded and its memory should be
+freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_artist" :string
+  "Returns a string with this tag's artist.
+
+Notes:
+
+By default this string should be UTF8 encoded and its memory should be
+freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_album" :string
+  "Returns a string with this tag's album name.
+
+Notes:
+
+By default this string should be UTF8 encoded and its memory should be
+freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_comment" :string
+  "Returns a string with this tag's comment.
+
+Notes:
+
+By default this string should be UTF8 encoded and its memory should be
+freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_genre" :string
+  "Returns a string with this tag's genre.
+
+Notes:
+
+By default this string should be UTF8 encoded and its memory should be
+freed using taglib_tag_free_strings()."
+  
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_year" :uint
+  "Returns the tag's year or 0 if the year is not set."
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_track" :uint
+  "Returns the tag's track number or 0 if the track number is not set."
   (tag (:pointer (:struct taglib-tag))))
 
 (defcfun "taglib_tag_set_title" :void
+  "Sets the tag's title.
+
+Notes:
+
+By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (title :string))
 
 (defcfun "taglib_tag_set_artist" :void
+  "Sets the tag's artist.
+
+Notes:
+
+By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (artist :string))
 
 (defcfun "taglib_tag_set_album" :void
+  "Sets this tag's album.
+
+Notes:
+
+By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (album :string))
 
 (defcfun "taglib_tag_set_comment" :void
+  "Sets this tag's comment.
+
+Notes:
+
+By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (comment :string))
 
 (defcfun "taglib_tag_set_genre" :void
+  "Sets this tag's genre.
+
+Notes:
+
+By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (genre :string))
 
 (defcfun "taglib_tag_set_year" :void
+  "Sets this tag's year. 0 indicates that this field should be
+cleared."
   (tag (:pointer (:struct taglib-tag)))
   (year :uint))
 
 (defcfun "taglib_tag_set_track" :void
+  "Sets the tag's track number. 0 indicates that this field should be
+cleared."
   (tag (:pointer (:struct taglib-tag)))
   (track :uint))
 
-(defcfun "taglib_tag_free_strings" :void)
+(defcfun "taglib_tag_free_strings" :void
+  "Frees all of the strings that have been created by the tag.")
 
 ;;; Audio properties API
 
@@ -226,9 +321,11 @@ file. This will be freed automatically when the file is freed."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
 (defcfun "taglib_audioproperties_samplerate" :int
+  "Returns the sample rate of the file in Hz."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
 (defcfun "taglib_audioproperties_channels" :int
+  "Returns the number of channels in the audio stream."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
 ;;; Special convenience ID3v2 functions
@@ -241,16 +338,22 @@ file. This will be freed automatically when the file is freed."
   :encoding)
 
 (defcfun "taglib_id3v2_set_default_text_encoding" :void
+  "This sets the default encoding for ID3v2 frames that are written to
+tags."
   (encoding taglib-id3v2-encoding))
 
 ;;; Properties API
 
 (defcfun "taglib_property_set" :void
+  "Sets the property PROP with VALUE. Use VALUE = NULL to remove the
+property."
   (file (:pointer (:struct taglib-file)))
   (prop :string)
   (value :string))
 
 (defcfun "taglib_property_set_append" :void
+  "Appends VALUE to the property PROP (sets it if non-existing).
+Use value = NULL to remove all values associated with the property."
   (file (:pointer (:struct taglib-file)))
   (prop :string)
   (value :string))
@@ -271,6 +374,8 @@ It must be freed by the client using taglib_property_free()."
   (prop :string))
 
 (defcfun "taglib_property_free" :void
+  "Frees the NULL terminated array PROPS and the C-strings it
+contains."
   (props (:pointer (:pointer :char))))
 
 ;; Lispy interface for properties
@@ -295,17 +400,20 @@ convert it to a list of strings."
     res))
 
 (defun property-get (file prop)
+  "Get the value(s) of property PROP. It returns a list of values."
   (typep prop 'string)
-  (let* ((p (taglib-property-get file prop))
-         ;; TODO use prog1
-         (res (list-of-null-terminated-c-array p)))
-    (taglib-property-free p)
-    res))
+  (let ((p (taglib-property-get file prop)))
+    (prog1 (list-of-null-terminated-c-array p)
+      (taglib-property-free p))))
 
 (defun property-set (file prop val)
+  "Sets the property PROP with VALUE. Use the value NIL to remove the
+property."
   (taglib-property-set file prop (or val (null-pointer))))
 
 (defun property-set-append (file prop val)
+  "Appends VALUE to the property PROP (sets if non-existing). Use the
+value NIL to remove all values associated with the property."
   (taglib-property-set-append file prop (or val (null-pointer))))
 
 ;;; Complex Properties API
