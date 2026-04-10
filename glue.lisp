@@ -49,7 +49,7 @@ The function F is called on the iostream generated from the vector.
 The vector is freed after the function is evaluated."
   (with-pointer-to-vector-data (ptr data)
     (let ((iostream (taglib-memory-iostream-new ptr (length data))))
-      (prog1 (funcall f iostream)
+      (multiple-value-prog1 (funcall f iostream)
         (taglib-iostream-free iostream)))))
 
 (defmacro with-iostream ((data var) &body body)
