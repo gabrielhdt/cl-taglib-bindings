@@ -62,4 +62,6 @@
 (define-test non-existing-file
   (taglib:with-file ("some/nonexisting/file" tfile)
     (false (taglib:taglib-file-is-valid tfile))
-    (false (taglib:property-keys tfile))))
+    (false (taglib:property-keys tfile)))
+  (taglib:with-file ("fixtures/invalid.flac" tfile)
+    (false (taglib:taglib-file-is-valid tfile))))
