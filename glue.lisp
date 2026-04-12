@@ -136,6 +136,8 @@ file. This will be freed automatically when the file is freed."
   "Saves a file to disk."
   (file (:pointer (:struct taglib-file))))
 
+;; TODO add possibility to raise a file-error condition when the file
+;; isn't valid
 (defun call-with-file (f filename &optional type)
   "Run a function on some file
 
@@ -147,15 +149,17 @@ TYPE --- a keyword symbol
 
 Description:
 
-Call the function F on the taglib-file obtained from FILENAME.
+Call the function F on the taglib-file obtained from FILENAME if the
+resulting file is valid according to TAGLIB-FILE-IS-VALID. Otherwise,
+F is called on NIL.
 The optional argument TYPE indicates the type of the audio file.
 If it isn't given, Taglib will try to guess the type."
-  
   (let ((file
           (if type
               (taglib-file-new-type filename type)
               (taglib-file-new filename))))
-    (multiple-value-prog1 (funcall f file)
+    (multiple-value-prog1 (funcall f (when (taglib-file-is-valid file)
+                                       file))
       (taglib-file-free file))))
 
 (defmacro with-file ((filename var &optional type) &body body)

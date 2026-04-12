@@ -61,7 +61,6 @@
 ;; be opened, but here it returns a valid pointer
 (define-test non-existing-file
   (taglib:with-file ("some/nonexisting/file" tfile)
-    (false (taglib:taglib-file-is-valid tfile))
-    (false (taglib:property-keys tfile)))
+    (false tfile))
   (taglib:with-file ("fixtures/invalid.flac" tfile)
-    (false (taglib:taglib-file-is-valid tfile))))
+    (false tfile)))

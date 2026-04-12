@@ -1,6 +1,9 @@
 x (A) Macro to open file and free it automatically
 x (A) Test stream opening
 (A) Document unexpected behaviour from taglib_file_new regarding files that can't be opened
+x (A) Either pass nil to function when file is not valid or use same API as with-open-file
+(A) Allow to raise file-error condition when file isn't valid
+(A) Catch raised exceptions and throw them after having closed file in call-with-file
 (A) Add conditions for non readable files
 (B) Add test for existing but non readable file (either non audio or no permission to read)  
 (A) Document functions
