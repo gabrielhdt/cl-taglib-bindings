@@ -186,10 +186,11 @@ IOSTREAM --- an iostream
 
 Description:
 
-Call the function F on the taglib-file obtained through the IOSTREAM.
+Call the function F on the taglib-file obtained through the IOSTREAM if
+it is valid according to TAGLIB-FILE-IS-VALID and NIL otherwise.
 The file is automatically freed."
   (let ((file (taglib-file-new-iostream iostream)))
-    (multiple-value-prog1 (funcall f file)
+    (multiple-value-prog1 (funcall f (when (taglib-file-is-valid file) file))
       (taglib-file-free file))))
 
 (defmacro with-file-iostream ((iostream var) &body body)
