@@ -11,3 +11,5 @@ Use `multiple-value-prog1` instead of `prog1` in
 * `call-with-file-iostream`
 
 so the embedded lambdas can return several values.
+
+Use `unwind-protect` so user code can fail and raise conditions.

@@ -158,8 +158,7 @@ If it isn't given, Taglib will try to guess the type."
           (if type
               (taglib-file-new-type filename type)
               (taglib-file-new filename))))
-    (multiple-value-prog1 (funcall f (when (taglib-file-is-valid file)
-                                       file))
+    (unwind-protect (funcall f (when (taglib-file-is-valid file) file))
       (taglib-file-free file))))
 
 (defmacro with-file ((filename var &optional type) &body body)
@@ -190,7 +189,7 @@ Call the function F on the taglib-file obtained through the IOSTREAM if
 it is valid according to TAGLIB-FILE-IS-VALID and NIL otherwise.
 The file is automatically freed."
   (let ((file (taglib-file-new-iostream iostream)))
-    (multiple-value-prog1 (funcall f (when (taglib-file-is-valid file) file))
+    (unwind-protect (funcall f (when (taglib-file-is-valid file) file))
       (taglib-file-free file))))
 
 (defmacro with-file-iostream ((iostream var) &body body)
