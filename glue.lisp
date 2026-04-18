@@ -49,7 +49,7 @@ The function F is called on the iostream generated from the vector.
 The vector is freed after the function is evaluated."
   (with-pointer-to-vector-data (ptr data)
     (let ((iostream (taglib-memory-iostream-new ptr (length data))))
-      (multiple-value-prog1 (funcall f iostream)
+      (unwind-protect (funcall f iostream)
         (taglib-iostream-free iostream)))))
 
 (defmacro with-iostream ((data var) &body body)
@@ -182,28 +182,45 @@ If it isn't given, Taglib will try to guess the type."
                    :type ,type
                    :if-not-readable ,if-not-readable))
 
-(defun call-with-file-iostream (f iostream)
+(define-condition iostream-error (error)
+  ((iostream :initarg :address
+             :reader iostream-error-address
+             :type (integer 0)))
+  (:documentation "Condition raised when the file generated from an IOSTREAM
+isn't valid. The address of the stream can be accessed with
+IOSTREAM-ERROR-ADDRESS."))
+
+(defun call-with-file-iostream (f iostream &key (if-not-readable :error))
   "Run a function on some in-memory data.
 
 Arguments and Values:
 
 F --- a function designator
 IOSTREAM --- an iostream
+IF-NOT-READABLE --- NIL or a keyword symbol
 
 Description:
 
 Call the function F on the taglib-file obtained through the IOSTREAM if
-it is valid according to TAGLIB-FILE-IS-VALID and NIL otherwise.
+the file is valid according to TAGLIB-FILE-IS-VALID.
+If it isn't valid, either call F on NIL if IF-NOT-READABLE is NIL,
+otherwise, when IF-NOT-READABLE is :error, raise a FILE-ERROR condition.
 The file is automatically freed."
   (let ((file (taglib-file-new-iostream iostream)))
-    (unwind-protect (funcall f (when (taglib-file-is-valid file) file))
+    (unwind-protect (funcall f
+                             (if (taglib-file-is-valid file)
+                                 file
+                                 (when (eq :error if-not-readable)
+                                   (error 'iostream-error
+                                          :address (pointer-address iostream)))))
       (taglib-file-free file))))
 
-(defmacro with-file-iostream ((iostream var) &body body)
+(defmacro with-file-iostream ((iostream var &key (if-not-readable :error)) &body body)
   "Like CALL-WITH-FILE-IOSTREAM but in macro form."
   `(call-with-file-iostream (lambda (,var)
                               ,@body)
-                            ,iostream))
+                            ,iostream
+                            :if-not-readable ,if-not-readable))
 
 ;;; Tag API
 
