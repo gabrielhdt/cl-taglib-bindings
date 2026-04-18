@@ -15,7 +15,7 @@
       (is equal "Some Title" (taglib:taglib-tag-title tags))
       (true (taglib:taglib-file-save tfile))))
   ;; Try to open with type
-  (taglib:with-file ("fixtures/empty.flac" tfile :flac)
+  (taglib:with-file ("fixtures/empty.flac" tfile :type :flac)
     (let ((tags (taglib:taglib-file-tag tfile)))
       (is equal "Some Title" (taglib:taglib-tag-title tags))
       (finish (taglib:taglib-tag-set-title tags ""))
@@ -60,7 +60,19 @@
 ;; taglib_file_new should return NULL if the file can't
 ;; be opened, but here it returns a valid pointer
 (define-test non-existing-file
-  (taglib:with-file ("some/nonexisting/file" tfile)
+  (taglib:with-file ("some/nonexisting/file" tfile :if-not-readable nil)
     (false tfile))
-  (taglib:with-file ("fixtures/invalid.flac" tfile)
-    (false tfile)))
+  (taglib:with-file ("fixtures/invalid.flac" tfile :if-not-readable nil)
+    (false tfile))
+  (handler-case
+      (taglib:with-file ("/some/file.flac" tfile :if-not-readable :error)
+        (declare (ignore tfile))
+        t)
+    (file-error (c)
+      (is equalp "/some/file.flac" (file-error-pathname c))))
+  (handler-case
+      (taglib:with-file ("fixtures/invalid.flac" tfile :if-not-readable :error)
+        (declare (ignore tfile))
+        t)
+    (file-error (c)
+      (is equalp "fixtures/invalid.flac" (file-error-pathname c)))))

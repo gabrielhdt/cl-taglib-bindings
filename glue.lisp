@@ -138,7 +138,7 @@ file. This will be freed automatically when the file is freed."
 
 ;; TODO add possibility to raise a file-error condition when the file
 ;; isn't valid
-(defun call-with-file (f filename &optional type)
+(defun call-with-file (f filename &key type (if-not-readable :error))
   "Run a function on some file
 
 Arguments and Values:
@@ -146,22 +146,28 @@ Arguments and Values:
 F --- a function designator
 FILENAME --- a string designator
 TYPE --- a keyword symbol
+IF-NOT-READABLE --- a keyword symbol or nil
 
 Description:
 
 Call the function F on the taglib-file obtained from FILENAME if the
 resulting file is valid according to TAGLIB-FILE-IS-VALID. Otherwise,
-F is called on NIL.
-The optional argument TYPE indicates the type of the audio file.
+F is called on NIL if IF-NOT-READABLE is NIL and a file-type
+error is raised if IF-NOT-READABLE is :error (the default).
+The keyword argument TYPE indicates the type of the audio file.
 If it isn't given, Taglib will try to guess the type."
   (let ((file
           (if type
               (taglib-file-new-type filename type)
               (taglib-file-new filename))))
-    (unwind-protect (funcall f (when (taglib-file-is-valid file) file))
+    (unwind-protect (funcall f
+                             (if (taglib-file-is-valid file)
+                                 file
+                                 (when (eq :error if-not-readable)
+                                   (error 'file-error :pathname filename))))
       (taglib-file-free file))))
 
-(defmacro with-file ((filename var &optional type) &body body)
+(defmacro with-file ((filename var &key type (if-not-readable :error)) &body body)
   "Like CALL-WITH-FILE but in macro form.
 
 (with-file (f v)
@@ -173,7 +179,8 @@ If it isn't given, Taglib will try to guess the type."
   `(call-with-file (lambda (,var)
                      ,@body)
                    ,filename
-                   ,type))
+                   :type ,type
+                   :if-not-readable ,if-not-readable))
 
 (defun call-with-file-iostream (f iostream)
   "Run a function on some in-memory data.
