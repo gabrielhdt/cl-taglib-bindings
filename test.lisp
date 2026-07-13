@@ -10,15 +10,15 @@
   (taglib:with-file ("fixtures/empty.flac" tfile)
     (let ((tags (taglib:file-tag tfile)))
       (true (taglib:taglib-file-is-valid tfile))
-      (is equal "" (taglib:taglib-tag-title tags))
-      (finish (taglib:taglib-tag-set-title tags "Some Title"))
-      (is equal "Some Title" (taglib:taglib-tag-title tags))
+      (is equal "" (taglib:tag-title tags))
+      (finish (taglib:tag-set-title tags "Some Title"))
+      (is equal "Some Title" (taglib:tag-title tags))
       (true (taglib:file-save tfile))))
   ;; Try to open with type
   (taglib:with-file ("fixtures/empty.flac" tfile :type :flac)
     (let ((tags (taglib:file-tag tfile)))
-      (is equal "Some Title" (taglib:taglib-tag-title tags))
-      (finish (taglib:taglib-tag-set-title tags ""))
+      (is equal "Some Title" (taglib:tag-title tags))
+      (finish (taglib:tag-set-title tags ""))
       (finish (taglib:file-save tfile)))))
 
 (define-test open-wrong-type

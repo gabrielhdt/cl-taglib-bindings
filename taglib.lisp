@@ -16,21 +16,21 @@
    #:call-with-file-iostream
    #:with-file-iostream
    ;; Tag API
-   #:taglib-tag-title
-   #:taglib-tag-artist
-   #:taglib-tag-album
-   #:taglib-tag-comment
-   #:taglib-tag-genre
-   #:taglib-tag-year
-   #:taglib-tag-track
-   #:taglib-tag-set-title
-   #:taglib-tag-set-artist
-   #:taglib-tag-set-album
-   #:taglib-tag-set-comment
-   #:taglib-tag-set-genre
-   #:taglib-tag-set-year
-   #:taglib-tag-set-track
-   #:taglib-tag-free-strings
+   #:tag-title
+   #:tag-artist
+   #:tag-album
+   #:tag-comment
+   #:tag-genre
+   #:tag-year
+   #:tag-track
+   #:tag-set-title
+   #:tag-set-artist
+   #:tag-set-album
+   #:tag-set-comment
+   #:tag-set-genre
+   #:tag-set-year
+   #:tag-set-track
+   #:tag-free-strings
    ;; Audio properties API
    #:audioproperties-length
    #:audioproperties-bitrate
@@ -321,7 +321,7 @@ The file is automatically freed."
 
 ;;; Tag API
 
-(defcfun "taglib_tag_title" :string
+(defcfun ("taglib_tag_title" tag-title) :string
   "Returns a string with this tag's title.
 
 Notes:
@@ -330,7 +330,7 @@ By default this string should be UTF8 encoded and its memory should be
 freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_artist" :string
+(defcfun ("taglib_tag_artist" tag-artist) :string
   "Returns a string with this tag's artist.
 
 Notes:
@@ -339,7 +339,7 @@ By default this string should be UTF8 encoded and its memory should be
 freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_album" :string
+(defcfun ("taglib_tag_album" tag-album) :string
   "Returns a string with this tag's album name.
 
 Notes:
@@ -348,7 +348,7 @@ By default this string should be UTF8 encoded and its memory should be
 freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_comment" :string
+(defcfun ("taglib_tag_comment" tag-comment) :string
   "Returns a string with this tag's comment.
 
 Notes:
@@ -357,7 +357,7 @@ By default this string should be UTF8 encoded and its memory should be
 freed using taglib_tag_free_strings()."
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_genre" :string
+(defcfun ("taglib_tag_genre" tag-genre) :string
   "Returns a string with this tag's genre.
 
 Notes:
@@ -367,15 +367,15 @@ freed using taglib_tag_free_strings()."
   
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_year" :uint
+(defcfun ("taglib_tag_year" tag-year) :uint
   "Returns the tag's year or 0 if the year is not set."
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_track" :uint
+(defcfun ("taglib_tag_track" tag-track) :uint
   "Returns the tag's track number or 0 if the track number is not set."
   (tag (:pointer (:struct taglib-tag))))
 
-(defcfun "taglib_tag_set_title" :void
+(defcfun ("taglib_tag_set_title" tag-set-title) :void
   "Sets the tag's title.
 
 Notes:
@@ -384,7 +384,7 @@ By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (title :string))
 
-(defcfun "taglib_tag_set_artist" :void
+(defcfun ("taglib_tag_set_artist" tag-set-artist) :void
   "Sets the tag's artist.
 
 Notes:
@@ -393,7 +393,7 @@ By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (artist :string))
 
-(defcfun "taglib_tag_set_album" :void
+(defcfun ("taglib_tag_set_album" tag-set-album) :void
   "Sets this tag's album.
 
 Notes:
@@ -402,7 +402,7 @@ By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (album :string))
 
-(defcfun "taglib_tag_set_comment" :void
+(defcfun ("taglib_tag_set_comment" tag-set-comment) :void
   "Sets this tag's comment.
 
 Notes:
@@ -411,7 +411,7 @@ By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (comment :string))
 
-(defcfun "taglib_tag_set_genre" :void
+(defcfun ("taglib_tag_set_genre" tag-set-genre) :void
   "Sets this tag's genre.
 
 Notes:
@@ -420,13 +420,13 @@ By default this string should be UTF8 encoded."
   (tag (:pointer (:struct taglib-tag)))
   (genre :string))
 
-(defcfun "taglib_tag_set_year" :void
+(defcfun ("taglib_tag_set_year" tag-set-year) :void
   "Sets this tag's year. 0 indicates that this field should be
 cleared."
   (tag (:pointer (:struct taglib-tag)))
   (year :uint))
 
-(defcfun "taglib_tag_set_track" :void
+(defcfun ("taglib_tag_set_track" tag-set-track) :void
   "Sets the tag's track number. 0 indicates that this field should be
 cleared."
   (tag (:pointer (:struct taglib-tag)))
