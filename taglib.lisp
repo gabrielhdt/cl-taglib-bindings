@@ -6,9 +6,9 @@
    #:call-with-iostream
    #:with-iostream
    #:taglib-file-is-valid
-   #:taglib-file-tag
-   #:taglib-file-audioproperties
-   #:taglib-file-save
+   #:file-tag
+   #:file-audioproperties
+   #:file-save
    #:unsupported-file-type-error
    #:unsupported-file-type-error-type
    #:call-with-file
@@ -193,17 +193,18 @@ Examples:
 Tag and / or AudioProperties was found."
   (file (:pointer (:struct taglib-file))))
 
-(defcfun "taglib_file_tag" (:pointer (:struct taglib-tag))
+(defcfun ("taglib_file_tag" file-tag) (:pointer (:struct taglib-tag))
   "Returns a pointer to the tag associated with this file. This will
    be freed automatically when the file is freed."
   (file (:pointer (:struct taglib-file))))
 
-(defcfun "taglib_file_audioproperties" (:pointer (:struct taglib-audioproperties))
+(defcfun ("taglib_file_audioproperties" file-audioproperties)
+    (:pointer (:struct taglib-audioproperties))
   "Returns a pointer to the audio properties associated with this
 file. This will be freed automatically when the file is freed."
   (file (:pointer (:struct taglib-file))))
 
-(defcfun "taglib_file_save" :boolean
+(defcfun ("taglib_file_save" file-save) :boolean
   "Saves a file to disk."
   (file (:pointer (:struct taglib-file))))
 
