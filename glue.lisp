@@ -211,6 +211,16 @@ If it isn't given, Taglib will try to guess the type."
                                    (error 'file-error :pathname filename))))
       (taglib-file-free file))))
 
+;;; NOTE
+;; Although the API says that if FILE cannot be opened, it returns the
+;; NULL pointer, it appears not to be the case, so we explicitly check
+;; the returned pointer designates a valid file using
+;; TAGLIB-FILE-IS-VALID in CALL-WITH-FILE
+;;
+;; For instance, if I'm correct, this should be the expected behaviour
+;; (cffi:null-pointer-p (taglib-file-new "something/that/doesnt/exist.flac"))
+;; but this returns nil.
+
 (defmacro with-file ((filename var &key type (if-not-readable :error)) &body body)
   "Like CALL-WITH-FILE but in macro form.
 
