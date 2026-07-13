@@ -67,12 +67,12 @@
   (handler-case
       (taglib:with-file ("/some/file.flac" tfile :if-not-readable :error)
         (declare (ignore tfile))
-        t)
+        (error "This section shouldn't be reached"))
     (file-error (c)
       (is equalp "/some/file.flac" (file-error-pathname c))))
   (handler-case
       (taglib:with-file ("fixtures/invalid.flac" tfile :if-not-readable :error)
         (declare (ignore tfile))
-        t)
+        (error "This section shouldn't be reached"))
     (file-error (c)
       (is equalp "fixtures/invalid.flac" (file-error-pathname c)))))
