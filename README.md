@@ -33,3 +33,11 @@ It can be installed like any Common Lisp libraries using ASDF.
 If you found a bug, want to ask for help, start a discussion or say hello
 please use the
 [issue tracker](https://forge.tedomum.net/dimucolor/cl-taglib-bindings/issues).
+
+## LLM Policy
+
+No LLM nor AI has been used to develop `cl-taglib-bindings`. Generative AI
+or LLM based contributions are forbidden.
+
+[AIA No AI v1.0](https://aiattribution.github.io/statements/AIA-No-AI-v1.0)
+
