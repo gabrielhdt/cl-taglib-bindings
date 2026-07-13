@@ -199,7 +199,9 @@ resulting file is valid according to TAGLIB-FILE-IS-VALID. Otherwise,
 F is called on NIL if IF-NOT-READABLE is NIL and a file-type
 error is raised if IF-NOT-READABLE is :error (the default).
 The keyword argument TYPE indicates the type of the audio file.
-If it isn't given, Taglib will try to guess the type."
+If it isn't given, Taglib will try to guess the type. If the TYPE
+keyword doesn't match the actual type of the file, attempts to read or
+write the tags will cause segmentation faults."
   (let ((file
           (if type
               (taglib-file-new-type filename type)

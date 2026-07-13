@@ -21,6 +21,24 @@
       (finish (taglib:taglib-tag-set-title tags ""))
       (finish (taglib:taglib-file-save tfile)))))
 
+(define-test open-wrong-type
+  (true
+   (handler-case 
+       (taglib:with-file ("fixtures/empty.flac" tfile :type :foo)
+         nil)
+     (error (c)
+       (declare (ignore c))
+       t)))
+  (true 
+   (handler-case
+       (taglib:with-file ("fixtures/empty.flac" tfile :type :mpeg)
+         ;; When the keyword is wrong, attempts to read tags from the
+         ;; file will result in segmentation fault.
+         t)
+     (error (c)
+       (declare (ignore c))
+       nil))))
+
 (define-test audio-properties
   (taglib:with-file ("fixtures/empty.flac" tfile)
     (let ((ap (taglib:taglib-file-audioproperties tfile)))
@@ -64,12 +82,12 @@
   (handler-case
       (taglib:with-file ("/some/file.flac" tfile :if-not-readable :error)
         (declare (ignore tfile))
-        (error "This section shouldn't be reached"))
+        (true nil))
     (file-error (c)
       (is equalp "/some/file.flac" (file-error-pathname c))))
   (handler-case
       (taglib:with-file ("fixtures/invalid.flac" tfile :if-not-readable :error)
         (declare (ignore tfile))
-        (error "This section shouldn't be reached"))
+        (true nil))
     (file-error (c)
       (is equalp "fixtures/invalid.flac" (file-error-pathname c)))))
