@@ -26,9 +26,8 @@
    (handler-case 
        (taglib:with-file ("fixtures/empty.flac" tfile :type :foo)
          nil)
-     (error (c)
-       (declare (ignore c))
-       t)))
+     (taglib:unsupported-file-type-error (c)
+       (is eq (taglib:unsupported-file-type-error-type c) :foo))))
   (true 
    (handler-case
        (taglib:with-file ("fixtures/empty.flac" tfile :type :mpeg)

@@ -9,6 +9,8 @@
    #:taglib-file-tag
    #:taglib-file-audioproperties
    #:taglib-file-save
+   #:unsupported-file-type-error
+   #:unsupported-file-type-error-type
    #:call-with-file
    #:with-file
    #:call-with-file-iostream
@@ -139,6 +141,31 @@ Examples:
   :shorten
   :matroska)
 
+(defun supported-file-type-p (k)
+  (member k
+          (list :mpeg
+                :oggvorbis
+                :flac
+                :mpc
+                :oggflac
+                :wavpack
+                :speex
+                :trueaudio
+                :mp4
+                :asf
+                :aiff
+                :wav
+                :ape
+                :it
+                :mod
+                :s3m
+                :xm
+                :opus
+                :dsf
+                :dsdiff
+                :shorten
+                :matroska)))
+
 (defcfun "taglib_file_new" (:pointer (:struct taglib-file))
   (filename :string))
 
@@ -180,6 +207,13 @@ file. This will be freed automatically when the file is freed."
   "Saves a file to disk."
   (file (:pointer (:struct taglib-file))))
 
+(define-condition unsupported-file-type-error (error)
+  ((file-type :initarg :type
+              :reader unsupported-file-type-error-type
+              :type keyword))
+  (:documentation "Condition raised when a not supported file type is
+given to CALL-WITH-FILE or WITH-FILE."))
+
 ;; TODO add possibility to raise a file-error condition when the file
 ;; isn't valid
 (defun call-with-file (f filename &key type (if-not-readable :error))
@@ -198,13 +232,19 @@ Call the function F on the taglib-file obtained from FILENAME if the
 resulting file is valid according to TAGLIB-FILE-IS-VALID. Otherwise,
 F is called on NIL if IF-NOT-READABLE is NIL and a file-type
 error is raised if IF-NOT-READABLE is :error (the default).
-The keyword argument TYPE indicates the type of the audio file.
-If it isn't given, Taglib will try to guess the type. If the TYPE
-keyword doesn't match the actual type of the file, attempts to read or
-write the tags will cause segmentation faults."
+
+The keyword TYPE indicates the type of the audio file (e.g. mp3, flac,
+etc.).  When it is not given, the library guesses the file type.
+If the TYPE keyword isn't a valid file type, a condition
+UNSUPPORTED-FILE-TYPE-ERROR is raised. If the TYPE keyword doesn't
+match the actual type of the file, attempts to read or write the tags
+will cause segmentation faults."
   (let ((file
           (if type
-              (taglib-file-new-type filename type)
+              (progn
+                (unless (supported-file-type-p type)
+                  (error 'unsupported-file-type-error :type type))
+                (taglib-file-new-type filename type))
               (taglib-file-new filename))))
     (unwind-protect (funcall f
                              (if (taglib-file-is-valid file)

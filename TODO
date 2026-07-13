@@ -7,7 +7,7 @@ x (A) Catch raised exceptions and throw them after having closed file in call-wi
 x (A) Add conditions for non readable files
 x (B) Add test for existing but non readable file (either non audio or no permission to read)  
 x (A) Document functions
-(A) Check that the type keyword is a valid keyword, and create a dedicated condition that is raised if it isn't
+x (A) Check that the type keyword is a valid keyword, and create a dedicated condition that is raised if it isn't
 (B) Don't expose taglib_set_string_management_enabled and taglib_free and explain why
 x (C) Add tests for an OGG file
 (C) Add tests for an MP3 file
