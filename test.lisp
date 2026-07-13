@@ -41,8 +41,8 @@
 (define-test audio-properties
   (taglib:with-file ("fixtures/empty.flac" tfile)
     (let ((ap (taglib:file-audioproperties tfile)))
-      (is = 44100 (taglib:taglib-audioproperties-samplerate ap))
-      (is = 1 (taglib:taglib-audioproperties-channels ap)))))
+      (is = 44100 (taglib:audioproperties-samplerate ap))
+      (is = 1 (taglib:audioproperties-channels ap)))))
 
 (define-test properties
   (taglib:with-file ("fixtures/empty.flac" tfile)

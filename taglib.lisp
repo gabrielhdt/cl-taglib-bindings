@@ -32,10 +32,10 @@
    #:taglib-tag-set-track
    #:taglib-tag-free-strings
    ;; Audio properties API
-   #:taglib-audioproperties-length
-   #:taglib-audioproperties-bitrate
-   #:taglib-audioproperties-samplerate
-   #:taglib-audioproperties-channels
+   #:audioproperties-length
+   #:audioproperties-bitrate
+   #:audioproperties-samplerate
+   #:audioproperties-channels
    ;; Special convenience for ID3v2 functions
    #:taglib-id3v2-set-default-text-encoding
    ;; Properties API
@@ -437,19 +437,19 @@ cleared."
 
 ;;; Audio properties API
 
-(defcfun "taglib_audioproperties_length" :int
+(defcfun ("taglib_audioproperties_length" audioproperties-length) :int
   "Returns the length of the file in seconds."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
-(defcfun "taglib_audioproperties_bitrate" :int
+(defcfun ("taglib_audioproperties_bitrate" audioproperties-bitrate) :int
   "Returns the bitrate of the file in kb/s."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
-(defcfun "taglib_audioproperties_samplerate" :int
+(defcfun ("taglib_audioproperties_samplerate" audioproperties-samplerate) :int
   "Returns the sample rate of the file in Hz."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
-(defcfun "taglib_audioproperties_channels" :int
+(defcfun ("taglib_audioproperties_channels" audioproperties-channels) :int
   "Returns the number of channels in the audio stream."
   (audioproperties (:pointer (:struct taglib-audioproperties))))
 
